@@ -22,20 +22,19 @@ public class SequentialCommandGroup implements Command {
     @Override
     public void run() {
         telemetry.addData("sequental command index", current_command);
-        if (!isDone()){
-            //if we have finished the current command
-            if (commands[current_command].isDone()){
-                //clean up the current command and initialize the next one(if it exists)
-                commands[current_command].shutdown();
-                current_command++;
-                if (!isDone()) {
-                    commands[current_command].init();
-                }
+        if (isDone()){
+            return;
+        }
+        //if we have finished the current command
+        if (commands[current_command].isDone()){
+            //clean up the current command and initialize the next one(if it exists)
+            commands[current_command].shutdown();
+            current_command++;
+            if (!isDone()) {
+                commands[current_command].init();
             }
-            //we are calling isDone again because we might change current_command which isDone depends on
-            if (!isDone()){
-                commands[current_command].run();
-            }
+        }else {
+            commands[current_command].run();
         }
     }
 

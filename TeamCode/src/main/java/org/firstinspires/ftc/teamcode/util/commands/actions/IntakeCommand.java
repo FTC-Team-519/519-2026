@@ -8,7 +8,7 @@ public class IntakeCommand implements Command {
     private final Intake intake;
     private final boolean is_active;
 
-    public IntakeCommand(boolean is_intaking, Robot robot) {
+    public IntakeCommand(Robot robot, boolean is_intaking) {
         this.intake = robot.getIntake();
         this.is_active = is_intaking;
     }

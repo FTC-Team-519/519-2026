@@ -13,12 +13,14 @@ public class DriveInDirection implements Command {
 
     //from 0 to 2PI
     private final double direction;
+    private final double power;
     private final DriveTrain driveTrain;
 
-    public DriveInDirection(double inches, double direction, Robot robot) {
+    public DriveInDirection(Robot robot, double inches, double direction, double power) {
         this.direction = RobotMath.trueMod(direction, (Math.PI * 2));
         this.driveTrain = robot.getDriveTrain();
         this.distance = inches * DriveTrain.getCountsPerInchForDriveMotors();
+        this.power = power;
     }
 
     @Override
@@ -30,33 +32,20 @@ public class DriveInDirection implements Command {
 
     @Override
     public void run() {
+
         double y = Math.sin(direction);
         double x = Math.cos(direction);
 
-        double lf_power = y + x;
-        double rf_power = y - x;
-        double lb_power = y - x;
-        double rb_power = y + x;
+        x *= power;
+        y *= power;
 
-        double scale = Math.abs(y) + Math.abs(x);
-
-        lf_power /= scale;
-        rf_power /= scale;
-        lb_power /= scale;
-        rb_power /= scale;
-
-        driveTrain.setLeftFrontPower(lf_power);
-        driveTrain.setRightFrontPower(rf_power);
-        driveTrain.setLeftBackPower(lb_power);
-        driveTrain.setRightBackPower(rb_power);
+        driveTrain.drive(x, y, 0);
     }
 
     @Override
     public boolean isDone() {
         return Math.abs(driveTrain.getLeftFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getLeftFrontDrive().getTargetPosition()) ||
-                Math.abs(driveTrain.getRightFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getRightFrontDrive().getTargetPosition()) ||
-                Math.abs(driveTrain.getLeftBackDrive().getCurrentPosition()) >= Math.abs(driveTrain.getLeftBackDrive().getTargetPosition()) ||
-                Math.abs(driveTrain.getRightBackDrive().getCurrentPosition()) >= Math.abs(driveTrain.getRightBackDrive().getTargetPosition());
+                Math.abs(driveTrain.getRightFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getRightFrontDrive().getTargetPosition());
     }
 
     @Override

@@ -17,7 +17,13 @@ public abstract class AutoBase extends OpModeBase {
     }
 
     @Override
+    public void start(){
+        this.seq.init();
+    }
+
+    @Override
     public void loop() {
+
         telemetry.addData("doing telementry", true);
         if (!seq.isDone()){
             seq.run();
