@@ -3,11 +3,16 @@ package org.firstinspires.ftc.teamcode.util.hardware;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.util.InputShapingSettings;
 
 public class DriveTrain {
     private final DcMotor leftFrontDrive,leftBackDrive,rightFrontDrive,rightBackDrive;
 
     private final IMU_Wrapper imu;
+
+    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 2);
+    private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 2);
+
     public DriveTrain(HardwareMap hardwareMap, IMU_Wrapper imu) {
         this.imu = imu;
 
@@ -171,7 +176,7 @@ public class DriveTrain {
     }
 
     // Thanks to FTC16072 for sharing this code!!
-    public void drive(double forward, double right, double rotate) {
+    public void raw_drive(double forward, double right, double rotate) {
         // This calculates the power needed for each wheel based on the amount of forward,
         // strafe right, and rotate
         double frontLeftPower = forward + right + rotate;
@@ -199,6 +204,14 @@ public class DriveTrain {
         this.setRightBackPower(maxSpeed * (backRightPower / maxPower));
     }
 
+    public void drive(double forward, double right, double rotate) {
+        this.raw_drive(
+                movement_shaping.deadzone_and_smoothstep(forward),
+                movement_shaping.deadzone_and_smoothstep(right),
+                rotation_shaping.deadzone_and_smoothstep(rotate)
+        );
+    }
+
     // This routine drives the robot field relative
     public void driveFieldRelative(double forward, double right, double rotate) {
         // First, convert direction being asked to drive to polar coordinates
@@ -214,5 +227,21 @@ public class DriveTrain {
 
         // Finally, call the drive method with robot relative forward and right amounts
         drive(newForward, newRight, rotate);
+    }
+
+    public InputShapingSettings get_movement_shaping() {
+        return movement_shaping;
+    }
+
+    public void set_movement_shaping(InputShapingSettings movement_shaping) {
+        this.movement_shaping = movement_shaping;
+    }
+
+    public InputShapingSettings get_rotation_shaping() {
+        return rotation_shaping;
+    }
+
+    public void set_rotation_shaping(InputShapingSettings rotation_shaping) {
+        this.rotation_shaping = rotation_shaping;
     }
 }
