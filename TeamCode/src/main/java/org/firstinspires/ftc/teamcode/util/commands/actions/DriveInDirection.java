@@ -13,53 +13,39 @@ public class DriveInDirection implements Command {
 
     //from 0 to 2PI
     private final double direction;
+    private final double power;
     private final DriveTrain driveTrain;
 
-    public DriveInDirection(double inches, double direction, Robot robot) {
+    public DriveInDirection(Robot robot, double inches, double direction, double power) {
         this.direction = RobotMath.trueMod(direction, (Math.PI * 2));
         this.driveTrain = robot.getDriveTrain();
         this.distance = inches * DriveTrain.getCountsPerInchForDriveMotors();
+        this.power = power;
     }
 
     @Override
     public void init() {
         this.driveTrain.setDriveMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         this.driveTrain.setDriveMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        // FIXME: this.driveTrain.setDriveTargetPosition((int) distance); //we might need to tweak this value a bit
+        this.driveTrain.setDriveTargetPosition((int) distance); //we might need to tweak this value a bit
     }
 
     @Override
     public void run() {
-        double y = Math.sin(direction);
-        double x = Math.cos(direction);
 
-        double lf_power = y + x;
-        double rf_power = y - x;
-        double lb_power = y - x;
-        double rb_power = y + x;
+        double x = Math.sin(direction);
+        double y = Math.cos(direction);
 
-        double scale = Math.abs(y) + Math.abs(x);
+        x *= power;
+        y *= power;
 
-        lf_power /= scale;
-        rf_power /= scale;
-        lb_power /= scale;
-        rb_power /= scale;
-
-        // FIXME: None of these exist
-        //  driveTrain.setLeftFrontPower(lf_power);
-        //  driveTrain.setRightFrontPower(rf_power);
-        //  driveTrain.setLeftBackPower(lb_power);
-        //  driveTrain.setRightBackPower(rb_power);
+        driveTrain.drive(y, x, 0);
     }
 
     @Override
     public boolean isDone() {
-        // FIXME: none of the operations below can compile against existing DriveTrain
-        return false;
-//        return Math.abs(driveTrain.getLeftFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getLeftFrontDrive().getTargetPosition()) ||
-//                Math.abs(driveTrain.getRightFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getRightFrontDrive().getTargetPosition()) ||
-//                Math.abs(driveTrain.getLeftBackDrive().getCurrentPosition()) >= Math.abs(driveTrain.getLeftBackDrive().getTargetPosition()) ||
-//                Math.abs(driveTrain.getRightBackDrive().getCurrentPosition()) >= Math.abs(driveTrain.getRightBackDrive().getTargetPosition());
+        return Math.abs(driveTrain.getLeftFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getLeftFrontDrive().getTargetPosition()) ||
+                Math.abs(driveTrain.getRightFrontDrive().getCurrentPosition()) >= Math.abs(driveTrain.getRightFrontDrive().getTargetPosition());
     }
 
     @Override
