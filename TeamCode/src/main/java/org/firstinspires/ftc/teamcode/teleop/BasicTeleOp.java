@@ -43,7 +43,7 @@ public class BasicTeleOp extends OpModeBase {
     }
 
     void handle_intake() {
-        if (gamepad2.left_trigger > TRIGGER_THRESHOLD) {
+        if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
             robot.getIntake().turnOn();
         } else {
             robot.getIntake().turnOff();

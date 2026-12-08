@@ -5,7 +5,7 @@ import org.firstinspires.ftc.teamcode.util.AutoBase;
 import org.firstinspires.ftc.teamcode.util.commands.command_groups.SequentialCommandGroup;
 
 @Autonomous(name = "Shoot and Park Long")
-public class ShootAndPark extends AutoBase {
+public class ShootAndParkLong extends AutoBase {
     @Override
     public SequentialCommandGroup create_routine() {
         return new SequentialCommandGroup(

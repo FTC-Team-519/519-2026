@@ -3,11 +3,16 @@ package org.firstinspires.ftc.teamcode.util.hardware;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import org.firstinspires.ftc.teamcode.util.InputShapingSettings;
 
 public class DriveTrain {
     public final static double BACK_MOTOR_ADJUSTMENT = 0.97;
 
     private final DcMotor leftFrontDrive,leftBackDrive,rightFrontDrive,rightBackDrive;
+
+
+    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 2);
+    private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 2);
 
     public DriveTrain(HardwareMap hardwareMap) {
         leftFrontDrive = hardwareMap.get(DcMotor.class, "leftFront");
@@ -162,7 +167,7 @@ public class DriveTrain {
                 rightFrontDrive.getCurrentPosition() <= rightFrontDrive.getTargetPosition());
     }
 
-    public void drive(double x, double y, double rot){
+    public void raw_drive(double x, double y, double rot){
         double lf_power = y + x + rot;
         double rf_power = y - x - rot;
         double lb_power = y + x - rot;
@@ -185,5 +190,29 @@ public class DriveTrain {
         this.setRightFrontPower(rf_power);
         this.setLeftBackPower(lb_power);
         this.setRightBackPower(rb_power);
+    }
+
+    public void drive(double forward, double right, double rotate) {
+        this.raw_drive(
+                movement_shaping.deadzone_and_smoothstep(forward),
+                movement_shaping.deadzone_and_smoothstep(right),
+                rotation_shaping.deadzone_and_smoothstep(rotate)
+        );
+    }
+
+    public InputShapingSettings get_movement_shaping() {
+        return movement_shaping;
+    }
+
+    public void set_movement_shaping(InputShapingSettings movement_shaping) {
+        this.movement_shaping = movement_shaping;
+    }
+
+    public InputShapingSettings get_rotation_shaping() {
+        return rotation_shaping;
+    }
+
+    public void set_rotation_shaping(InputShapingSettings rotation_shaping) {
+        this.rotation_shaping = rotation_shaping;
     }
 }
