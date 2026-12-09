@@ -8,14 +8,16 @@ import org.firstinspires.ftc.teamcode.util.hardware.DriveTrain;
 public class HybridTeleOp extends OpModeBase {
 
     public static final double TRIGGER_THRESHOLD = 0.1;
+
+    public static final double COURSE_RPM_MOVEMENT = 5;
+    public static final double FINE_RPM_MOVEMENT = 1;
     public static final double NO_POWER = 0.0;
-    public static final double LOW_POWER = 0.4;
-    public static final double MID_POWER = 0.47;
-    public static final double HIGH_POWER = 0.52;
-    private double outtake_power = 0;
+    public static final double LOW_POWER = 10;
+    public static final double MID_POWER = 15;
+    public static final double HIGH_POWER = 20;
+    private double outtake_rpm = 0;
 
     private boolean outtake_is_powered = true;
-    private double last_wheel_pos;
 
     private boolean is_field_centric = true;
 
@@ -39,9 +41,9 @@ public class HybridTeleOp extends OpModeBase {
         telemetry.addLine("The left joystick sets the robot direction");
         telemetry.addLine("");
         telemetry.addLine("Moving the right joystick left and right turns the robot");
-        telemetry.addData("Outtake Power", outtake_power);
         telemetry.addData("Is in field centric", is_field_centric());
-        telemetry.addData("Revolution per Minute", (robot.getOuttake().getRevolutionPosition() - last_wheel_pos) * 60.0);
+        telemetry.addData("Outtake Power", outtake_rpm);
+        telemetry.addData("Revolution per Minute", (robot.getOuttake().get_rpm()));
         telemetry.update();
     }
 
@@ -71,26 +73,26 @@ public class HybridTeleOp extends OpModeBase {
     }
 
     void handle_intake() {
-        if (gamepad2.left_trigger > TRIGGER_THRESHOLD) {
-            robot.getIntake().setPower(1);
+        if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
+            robot.getIntake().turnOn();
         } else {
-            robot.getIntake().setPower(0);
+            robot.getIntake().turnOff();
         }
     }
 
     void handle_outtake() {
         // power tuner
         if (gamepad2.dpadUpWasPressed()) {
-            outtake_power += 0.1;
+            outtake_rpm += COURSE_RPM_MOVEMENT;
         }
         if (gamepad2.dpadDownWasPressed()) {
-            outtake_power -= 0.1;
+            outtake_rpm -= COURSE_RPM_MOVEMENT;
         }
         if (gamepad2.dpadRightWasPressed()) {
-            outtake_power += 0.01;
+            outtake_rpm += FINE_RPM_MOVEMENT;
         }
         if (gamepad2.dpadLeftWasPressed()) {
-            outtake_power -= 0.01;
+            outtake_rpm -= FINE_RPM_MOVEMENT;
         }
 
         // power shortcuts
@@ -98,29 +100,27 @@ public class HybridTeleOp extends OpModeBase {
             outtake_is_powered = !outtake_is_powered;
         }
         if (gamepad2.xWasPressed()) {
-            outtake_power = LOW_POWER;
+            outtake_rpm = LOW_POWER;
         }
         if (gamepad2.yWasPressed()) {
-            outtake_power = MID_POWER;
+            outtake_rpm = MID_POWER;
         }
         if (gamepad2.bWasPressed()) {
-            outtake_power = HIGH_POWER;
+            outtake_rpm = HIGH_POWER;
         }
 
-        //clamp between 0 and 1
-        outtake_power = Math.min(outtake_power, 1);
-        outtake_power = Math.max(outtake_power, 0);
+        //clamp between 0 and inf
+        outtake_rpm = Math.max(outtake_rpm, 0);
 
-        this.robot.getOuttake().set_power(outtake_is_powered ? outtake_power : NO_POWER);
-        last_wheel_pos = robot.getOuttake().getRevolutionPosition();
+        this.robot.getOuttake().set_rpm(outtake_is_powered ? outtake_rpm : NO_POWER);
     }
 
     void handle_feeder() {
-//        if (gamepad2.right_trigger > TRIGGER_THRESHOLD) {
-//            robot.getFeeder().turnOn();
-//        } else {
-//            robot.getFeeder().turnOff();
-//        }
+        if (gamepad2.right_trigger > TRIGGER_THRESHOLD) {
+            robot.getFeeder().turnOn();
+        } else {
+            robot.getFeeder().turnOff();
+        }
 
     }
 }

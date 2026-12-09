@@ -9,13 +9,17 @@ public class Intake {
 
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
-        intakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+        intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         intakeMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
     }
 
-    public void setPower(double power) {
-       intakeMotor.setPower(power);
+    public void turnOn() {
+       intakeMotor.setPower(1.0);
+    }
+
+    public void turnOff() {
+        intakeMotor.setPower(0);
     }
 }
 

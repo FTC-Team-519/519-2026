@@ -10,12 +10,14 @@ public class Robot {
     private final IMU_Wrapper imu_wrapper;
     private final Outtake outtake;
     private final Intake intake;
+    private final Feeder feeder;
 
     public Robot(HardwareMap hardwareMap) {
         imu_wrapper = new IMU_Wrapper(hardwareMap);
         driveTrain = new DriveTrain(hardwareMap, imu_wrapper);
         outtake = new Outtake(hardwareMap);
         intake = new Intake(hardwareMap);
+        feeder = new Feeder(hardwareMap);
     }
 
 
@@ -33,5 +35,9 @@ public class Robot {
 
     public Intake getIntake() {
         return intake;
+    }
+
+    public Feeder getFeeder() {
+        return feeder;
     }
 }

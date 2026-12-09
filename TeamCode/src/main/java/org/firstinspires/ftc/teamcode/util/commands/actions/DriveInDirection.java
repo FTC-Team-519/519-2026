@@ -33,8 +33,8 @@ public class DriveInDirection implements Command {
     @Override
     public void run() {
 
-        double x = Math.sin(direction);
-        double y = Math.cos(direction);
+        double y = Math.sin(direction);
+        double x = Math.cos(direction);
 
         x *= power;
         y *= power;
