@@ -11,8 +11,8 @@ public class DriveTrain {
     private final DcMotor leftFrontDrive,leftBackDrive,rightFrontDrive,rightBackDrive;
 
 
-    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 2);
-    private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 2);
+    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 3);
+    private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 4);
 
     public DriveTrain(HardwareMap hardwareMap) {
         leftFrontDrive = hardwareMap.get(DcMotor.class, "leftFront");

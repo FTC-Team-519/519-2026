@@ -15,10 +15,11 @@ public class ParkShortAuto extends AutoBase {
                 telemetry,
 
                 new DriveInDirection(robot, 6    , DriveInDirection.BACKWARDS, 1.0),
-                new DriveInDirection(robot, 12 * 4  + 5, DriveInDirection.RIGHT, 1.0)
+                new DriveInDirection(robot, 12 * 4  + 8, DriveInDirection.RIGHT, 1.0)
         );
     }
 
+    //Ben was here
     @Override
     public SequentialCommandGroup create_routine() {
         return park_short(telemetry, robot);
