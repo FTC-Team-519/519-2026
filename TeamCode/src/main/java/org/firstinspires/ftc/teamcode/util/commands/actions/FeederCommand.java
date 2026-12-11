@@ -9,20 +9,32 @@ import org.firstinspires.ftc.teamcode.util.hardware.Robot;
 
 public class FeederCommand implements Command {
     private Feeder feeder;
-    private boolean on;
 
-    public FeederCommand(Robot robot, boolean on){
+    public static enum FeederPower {
+        ON,
+        REVERSE,
+        OFF,
+    }
+    private FeederPower power;
+
+    public FeederCommand(Robot robot, FeederPower power){
         this.feeder = robot.getFeeder();
-        this.on = on;
+        this.power = power;
     }
 
 
     @Override
     public void init() {
-        if (this.on) {
-            this.feeder.turnOn();
-        } else {
-            this.feeder.turnOff();
+        switch (power) {
+            case ON:
+                this.feeder.turnOn();
+                break;
+            case REVERSE:
+                this.feeder.turnOnReverse();
+                break;
+            case OFF:
+                this.feeder.turnOff();
+                break;
         }
     }
 

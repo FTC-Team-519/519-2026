@@ -116,8 +116,10 @@ public class HybridTeleOp extends OpModeBase {
     }
 
     void handle_feeder() {
-        if (gamepad2.right_trigger > TRIGGER_THRESHOLD) {
+        if (gamepad2.right_bumper) {
             robot.getFeeder().turnOn();
+        } else if (gamepad2.right_trigger > TRIGGER_THRESHOLD) {
+            robot.getFeeder().turnOnReverse();
         } else {
             robot.getFeeder().turnOff();
         }
