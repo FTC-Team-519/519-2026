@@ -10,8 +10,8 @@ public class DriveTrain {
 
     private final IMU_Wrapper imu;
 
-    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 2);
-    private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 2);
+    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 3);
+    private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 3);
 
     public DriveTrain(HardwareMap hardwareMap, IMU_Wrapper imu) {
         this.imu = imu;
@@ -25,6 +25,11 @@ public class DriveTrain {
         leftBackDrive.setDirection(DcMotor.Direction.REVERSE);
         rightFrontDrive.setDirection(DcMotor.Direction.FORWARD);
         rightBackDrive.setDirection(DcMotor.Direction.FORWARD);
+
+        leftFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        leftBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightFrontDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        rightBackDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // This uses RUN_USING_ENCODER to be more accurate.   If you don't have the encoder
         // wires, you should remove these

@@ -6,20 +6,31 @@ import org.firstinspires.ftc.teamcode.util.hardware.Robot;
 
 public class IntakeCommand implements Command {
     private final Intake intake;
-    private final boolean is_active;
+    public static enum IntakePower {
+        ON,
+        REVERSE,
+        OFF,
+    }
+    private IntakePower power;
 
-    public IntakeCommand(Robot robot, boolean is_intaking) {
+    public IntakeCommand(Robot robot, IntakePower power){
         this.intake = robot.getIntake();
-        this.is_active = is_intaking;
+        this.power = power;
     }
 
 
     @Override
     public void init() {
-        if (is_active) {
-            intake.turnOn();
-        } else {
-            intake.turnOff();
+        switch (power) {
+            case ON:
+                this.intake.turnOn();
+                break;
+            case REVERSE:
+                this.intake.turnOnReverse();
+                break;
+            case OFF:
+                this.intake.turnOff();
+                break;
         }
     }
 
@@ -34,5 +45,6 @@ public class IntakeCommand implements Command {
 
     @Override
     public void shutdown() {
+
     }
 }

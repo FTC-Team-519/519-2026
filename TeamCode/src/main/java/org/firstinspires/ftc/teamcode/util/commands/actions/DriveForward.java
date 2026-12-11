@@ -27,6 +27,7 @@ public class DriveForward implements Command {
         this.driveTrain.setDriveMode(DcMotor.RunMode.RUN_USING_ENCODER);
         this.driveTrain.setDriveTargetPosition((int)distance);
     }
+
     @Override
     public void run() {
         if(distance>=0) {

@@ -12,10 +12,11 @@ public class HybridTeleOp extends OpModeBase {
     public static final double COURSE_RPM_MOVEMENT = 5;
     public static final double FINE_RPM_MOVEMENT = 1;
     public static final double NO_POWER = 0.0;
-    public static final double LOW_POWER = 10;
-    public static final double MID_POWER = 15;
-    public static final double HIGH_POWER = 20;
+    public static final double LOW_POWER = 20;
+    public static final double MID_POWER = 24;
+    public static final double HIGH_POWER = 26;
     private double outtake_rpm = 0;
+    private boolean is_reverse_intaking = false;
 
     private boolean outtake_is_powered = true;
 
@@ -73,10 +74,16 @@ public class HybridTeleOp extends OpModeBase {
     }
 
     void handle_intake() {
-        if (gamepad1.left_trigger > TRIGGER_THRESHOLD) {
+        if (gamepad1.left_trigger > TRIGGER_THRESHOLD || gamepad2.left_trigger > TRIGGER_THRESHOLD) {
             robot.getIntake().turnOn();
+        } else if (is_reverse_intaking){
+            robot.getIntake().turnOnReverse();
         } else {
             robot.getIntake().turnOff();
+        }
+
+        if (gamepad1.rightBumperWasPressed()){
+            is_reverse_intaking = !is_reverse_intaking;
         }
     }
 
@@ -123,6 +130,5 @@ public class HybridTeleOp extends OpModeBase {
         } else {
             robot.getFeeder().turnOff();
         }
-
     }
 }

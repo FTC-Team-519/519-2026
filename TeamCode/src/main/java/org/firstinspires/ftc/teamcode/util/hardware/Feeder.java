@@ -26,6 +26,6 @@ public class Feeder {
     }
 
     public void turnOnReverse(){
-        feeder_motor.setPower(FEEDER_SPEED);
+        feeder_motor.setPower(-FEEDER_SPEED);
     }
 }

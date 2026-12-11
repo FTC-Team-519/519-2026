@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Intake {
     private final DcMotor intakeMotor;
 
+
+    public final double INTAKE_SPEED = 1.0;
     public Intake(HardwareMap hardwareMap) {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -15,11 +17,14 @@ public class Intake {
     }
 
     public void turnOn() {
-       intakeMotor.setPower(1.0);
+       intakeMotor.setPower(INTAKE_SPEED);
     }
 
     public void turnOff() {
         intakeMotor.setPower(0);
+    }
+    public void turnOnReverse() {
+        intakeMotor.setPower(-INTAKE_SPEED);
     }
 }
 
