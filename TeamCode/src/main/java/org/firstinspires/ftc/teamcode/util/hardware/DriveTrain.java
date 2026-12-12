@@ -75,7 +75,7 @@ public class DriveTrain {
         final double     COUNTS_PER_MOTOR_REV    = 384.5  ;    // eg: Using 5203 Yellowjacket 435 RPM w/ given encoder
         final double     DRIVE_GEAR_REDUCTION    = 2.0 ;     // Simple Bevel Gear ratio is 2:1
         final double     WHEEL_DIAMETER_INCHES   = 4;     // For figuring circumference
-        return (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) / (WHEEL_DIAMETER_INCHES * Math.PI);
+        return (COUNTS_PER_MOTOR_REV * DRIVE_GEAR_REDUCTION) / (WHEEL_DIAMETER_INCHES * Math.PI) / 2 / (14.6/12);
     }
 
     public void setDriveMode(DcMotor.RunMode mode) {

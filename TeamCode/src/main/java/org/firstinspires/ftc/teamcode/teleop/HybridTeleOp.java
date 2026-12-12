@@ -10,10 +10,10 @@ public class HybridTeleOp extends OpModeBase {
     public static final double TRIGGER_THRESHOLD = 0.1;
 
     public static final double COURSE_RPM_MOVEMENT = 5;
-    public static final double FINE_RPM_MOVEMENT = 1;
+    public static final double FINE_RPM_MOVEMENT = 0.5;
     public static final double NO_POWER = 0.0;
     public static final double LOW_POWER = 20;
-    public static final double MID_POWER = 24;
+    public static final double MID_POWER = 25.25;
     public static final double HIGH_POWER = 26;
     private double outtake_rpm = 0;
     private boolean is_reverse_intaking = false;

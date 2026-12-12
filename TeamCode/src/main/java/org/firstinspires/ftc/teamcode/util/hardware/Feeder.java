@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Feeder {
     private final DcMotor feeder_motor;
 
-    public final double FEEDER_SPEED = 0.50;
+    public final double FEEDER_SPEED = 0.45;
 
     public Feeder(HardwareMap hardwareMap){
         feeder_motor = hardwareMap.get(DcMotor.class,"FeederMotor");

@@ -12,7 +12,7 @@ public class DriveForwardABit extends AutoBase {
     public SequentialCommandGroup create_routine() {
         return new SequentialCommandGroup(
                 telemetry,
-                new DriveInDirection(robot, 12, DriveInDirection.BACKWARDS, 1.0)
+                new DriveInDirection(robot, 12, DriveInDirection.BACKWARDS, 0.5)
         );
     }
 }
