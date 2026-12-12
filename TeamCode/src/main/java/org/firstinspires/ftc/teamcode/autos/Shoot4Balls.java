@@ -32,9 +32,14 @@ public class Shoot4Balls extends AutoBase {
     public static SequentialCommandGroup shoot(Telemetry telemetry, Robot robot) {
         return new SequentialCommandGroup(
                 telemetry,
+                //start of commands
                 new OuttakePower(robot, BasicTeleOp.MID_POWER, telemetry),
+
+                //first ball
                 new TimerCommand(1, telemetry),
                 FeedForSeconds(.90, telemetry, robot),
+
+                //second ball
                 new WaitForOuttakeToGetToSpeed(robot, telemetry),
                 new TimerCommand(1.5, telemetry),
                 FeedForSeconds(1.25, telemetry, robot),

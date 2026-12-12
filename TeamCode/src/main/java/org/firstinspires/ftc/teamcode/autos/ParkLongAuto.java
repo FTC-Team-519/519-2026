@@ -14,11 +14,26 @@ public class ParkLongAuto extends AutoBase {
         return new SequentialCommandGroup(
                 telemetry,
 
-
-                new DriveInDirection(robot, 12    , DriveInDirection.BACKWARDS, 1.0),
-                new DriveInDirection(robot, 12 * 4  + 5, DriveInDirection.LEFT, 1.0),
-
-                new DriveInDirection(robot, 12 * 6, DriveInDirection.BACKWARDS, 1.0)
+                //clear the wall
+                new DriveInDirection(
+                        robot,
+                        12,
+                        DriveInDirection.BACKWARDS,
+                        1.0
+                ),
+                //drive to parking location
+                new DriveInDirection(
+                        robot,
+                        12 * 4  + 5,
+                        DriveInDirection.LEFT,
+                        1.0
+                ),
+                new DriveInDirection(
+                        robot,
+                        12 * 6,
+                        DriveInDirection.BACKWARDS,
+                        1.0
+                )
         );
     }
 
