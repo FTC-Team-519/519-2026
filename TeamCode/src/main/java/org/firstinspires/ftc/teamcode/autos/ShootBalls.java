@@ -23,8 +23,7 @@ public class ShootBalls extends AutoBase {
         );
     }
 
-    @Override
-    public SequentialCommandGroup create_routine() {
+    public static SequentialCommandGroup shoot_balls(Telemetry telemetry, Robot robot) {
         return new SequentialCommandGroup(
                 telemetry,
                 new OuttakePower(robot, HybridTeleOp.MID_POWER, telemetry, true),
@@ -32,5 +31,10 @@ public class ShootBalls extends AutoBase {
                 FeedForSeconds(3, telemetry, robot),
                 new OuttakePower(robot, HybridTeleOp.NO_POWER, telemetry, false)
         );
+    }
+
+    @Override
+    public SequentialCommandGroup create_routine() {
+        return shoot_balls(telemetry, robot);
     }
 }

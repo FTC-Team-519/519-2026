@@ -1,9 +1,11 @@
 package org.firstinspires.ftc.teamcode.teleop;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.util.OpModeBase;
 
 @TeleOp(name = "FlyWheelTest")
+@Disabled
 public class FlyWheelTest extends OpModeBase {
     private double power = 0.0;
     private double last_wheel_pos = 0.0;

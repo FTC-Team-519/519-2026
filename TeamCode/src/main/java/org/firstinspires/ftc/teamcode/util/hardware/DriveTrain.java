@@ -10,7 +10,7 @@ public class DriveTrain {
 
     private final IMU_Wrapper imu;
 
-    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 3);
+    private InputShapingSettings movement_shaping = new InputShapingSettings(.06, .1, 3.15);
     private InputShapingSettings rotation_shaping = new InputShapingSettings(.06, .1, 3);
 
     public DriveTrain(HardwareMap hardwareMap, IMU_Wrapper imu) {

@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.util.hardware.Robot;
 @Autonomous(name="Park long")
 public class ParkLongAuto extends AutoBase {
 
-    public static final double SPEED = 0.80;
+    public static final double SPEED = 0.70;
 
     public static SequentialCommandGroup park_long(Telemetry telemetry, Robot robot){
         return new SequentialCommandGroup(

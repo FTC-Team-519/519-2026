@@ -11,6 +11,7 @@ public class Robot {
     private final Outtake outtake;
     private final Intake intake;
     private final Feeder feeder;
+    private final FlowerWiggler flower_wiggler;
 
     public Robot(HardwareMap hardwareMap) {
         imu_wrapper = new IMU_Wrapper(hardwareMap);
@@ -18,6 +19,7 @@ public class Robot {
         outtake = new Outtake(hardwareMap);
         intake = new Intake(hardwareMap);
         feeder = new Feeder(hardwareMap);
+        flower_wiggler = new FlowerWiggler(hardwareMap);
     }
 
 
@@ -39,5 +41,9 @@ public class Robot {
 
     public Feeder getFeeder() {
         return feeder;
+    }
+
+    public FlowerWiggler getFlower_wiggler() {
+        return flower_wiggler;
     }
 }

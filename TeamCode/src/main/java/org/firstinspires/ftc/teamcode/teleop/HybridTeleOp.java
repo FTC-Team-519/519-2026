@@ -18,7 +18,7 @@ public class HybridTeleOp extends OpModeBase {
     private double outtake_rpm = 0;
     private boolean is_reverse_intaking = false;
 
-    private boolean outtake_is_powered = true;
+    private boolean outtake_is_powered = false;
 
     private boolean is_field_centric = true;
 
@@ -32,19 +32,47 @@ public class HybridTeleOp extends OpModeBase {
         handle_intake();
         handle_outtake();
         handle_feeder();
+        handle_wiggler();
         handle_telemetry();
     }
 
+
     private void handle_telemetry() {
-        telemetry.addLine("Press A and Y to reset Yaw");
-        telemetry.addLine("Press B Swap drive modes (only on HybridTeleOp)");
-        telemetry.addLine("Hold left bumper to drive in robot relative");
-        telemetry.addLine("The left joystick sets the robot direction");
+        telemetry.addLine("========== TELEOP TELEMETRY ==========");
+
         telemetry.addLine("");
-        telemetry.addLine("Moving the right joystick left and right turns the robot");
-        telemetry.addData("Is in field centric", is_field_centric());
-        telemetry.addData("Outtake Power", outtake_rpm);
-        telemetry.addData("Revolution per Minute", (robot.getOuttake().get_rpm()));
+        telemetry.addLine("GAMEPAD 1 - DRIVING");
+        telemetry.addLine("Left Joystick: Move robot");
+        telemetry.addLine("Right Joystick: Rotate robot");
+        telemetry.addLine("X: Toggle field/robot-centric");
+        telemetry.addLine("A + Y: Reset yaw");
+        telemetry.addData("Drive Mode", is_field_centric ? "Field Centric" : "Robot Centric");
+
+        telemetry.addLine("");
+        telemetry.addLine("GAMEPAD 1 - INTAKE / WIGGLER");
+        telemetry.addLine("Left Trigger: Intake forward");
+        telemetry.addLine("Right Bumper: Toggle reverse intake");
+        telemetry.addLine("Left Bumper: Toggle flower wiggler up/down");
+        telemetry.addData("Reverse Intake", is_reverse_intaking ? "ON" : "OFF");
+        telemetry.addData("Wiggler", robot.getFlower_wiggler().is_up() ? "UP" : "DOWN");
+
+        telemetry.addLine("");
+        telemetry.addLine("GAMEPAD 2 - OUTTAKE");
+        telemetry.addLine("D-Pad Up/Down: RPM +/- 5");
+        telemetry.addLine("D-Pad Right/Left: RPM +/- 0.5");
+        telemetry.addLine("A: Toggle outtake power");
+        telemetry.addLine("X: Low Power (20 RPM)");
+        telemetry.addLine("Y: Mid Power (25.25 RPM)");
+        telemetry.addLine("B: High Power (26 RPM)");
+        telemetry.addData("Outtake Enabled", outtake_is_powered ? "YES" : "NO");
+        telemetry.addData("Target RPM", outtake_rpm);
+        telemetry.addData("Actual RPM", robot.getOuttake().get_rpm());
+
+        telemetry.addLine("");
+        telemetry.addLine("GAMEPAD 2 - FEEDER");
+        telemetry.addLine("Right Bumper (Hold): Feed forward");
+        telemetry.addLine("Right Trigger (Hold): Feed reverse");
+
         telemetry.update();
     }
 
@@ -129,6 +157,22 @@ public class HybridTeleOp extends OpModeBase {
             robot.getFeeder().turnOnReverse();
         } else {
             robot.getFeeder().turnOff();
+        }
+    }
+
+    void handle_wiggler(){
+        if (this.robot.getFlower_wiggler().is_up()){
+            this.robot.getFlower_wiggler().put_up();
+        }else{
+            this.robot.getFlower_wiggler().put_down();
+        }
+
+        if (gamepad1.leftBumperWasPressed()){
+            if (this.robot.getFlower_wiggler().is_up()){
+                this.robot.getFlower_wiggler().put_down();
+            }else{
+                this.robot.getFlower_wiggler().put_up();
+            }
         }
     }
 }
