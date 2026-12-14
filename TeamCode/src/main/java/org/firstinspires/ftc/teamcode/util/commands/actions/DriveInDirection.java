@@ -39,7 +39,7 @@ public class DriveInDirection implements Command {
         x *= power;
         y *= power;
 
-        driveTrain.driveFieldRelative(y, x, 0);
+        driveTrain.drive(y, x, 0);
     }
 
     @Override

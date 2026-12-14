@@ -17,7 +17,7 @@ public class ShootBalls extends AutoBase {
     public static SequentialCommandGroup FeedForSeconds(double seconds, Telemetry telemetry, Robot robot){
         return new SequentialCommandGroup(
                 telemetry,
-                new FeederCommand(robot, FeederCommand.FeederPower.ON),
+                new FeederCommand(robot, FeederCommand.FeederPower.ON, 0.45),
                 new TimerCommand(seconds, telemetry),
                 new FeederCommand(robot, FeederCommand.FeederPower.OFF)
         );

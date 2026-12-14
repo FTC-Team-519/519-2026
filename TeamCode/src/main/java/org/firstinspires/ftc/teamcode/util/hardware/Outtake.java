@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.util.hardware;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
-import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.*;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 
@@ -22,6 +19,8 @@ public class Outtake {
         flywheelMotor2.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         flywheelMotor1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheelMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
+        set_pidf(new PIDFCoefficients(10, 3, 10, 0));
     }
 
     public void set_rpm(double rpm){
@@ -36,5 +35,15 @@ public class Outtake {
 
     public double get_desired_rpm(){
         return desired_rpm;
+    }
+
+    public PIDFCoefficients get_pidf() {
+        return flywheelMotor1.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER);
+    }
+
+
+    public void set_pidf(PIDFCoefficients pidf) {
+        flywheelMotor1.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
+        flywheelMotor2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidf);
     }
 }

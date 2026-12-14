@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Feeder {
     private final DcMotor feeder_motor;
 
-    public final double FEEDER_SPEED = 0.45;
+    public static final double FEEDER_SPEED = 0.7;
 
     public Feeder(HardwareMap hardwareMap){
         feeder_motor = hardwareMap.get(DcMotor.class,"FeederMotor");
@@ -17,8 +17,16 @@ public class Feeder {
         feeder_motor.setDirection(DcMotorSimple.Direction.FORWARD);
     }
 
+    public void turnOn(double feeder_speed){
+        feeder_motor.setPower(feeder_speed);
+    }
+
+    public void turnOnReverse(double feeder_speed){
+        feeder_motor.setPower(-feeder_speed);
+    }
+
     public void turnOn(){
-        feeder_motor.setPower(FEEDER_SPEED);
+        turnOn(FEEDER_SPEED);
     }
 
     public void turnOff(){
@@ -26,6 +34,7 @@ public class Feeder {
     }
 
     public void turnOnReverse(){
-        feeder_motor.setPower(-FEEDER_SPEED);
+
+        turnOnReverse(FEEDER_SPEED);
     }
 }

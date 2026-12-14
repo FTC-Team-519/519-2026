@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.util.hardware.Robot;
 
 public class FeederCommand implements Command {
     private Feeder feeder;
+    private final double speed;
 
     public static enum FeederPower {
         ON,
@@ -18,8 +19,13 @@ public class FeederCommand implements Command {
     private FeederPower power;
 
     public FeederCommand(Robot robot, FeederPower power){
+        this(robot, power, Feeder.FEEDER_SPEED);
+    }
+
+    public FeederCommand(Robot robot, FeederPower power, double speed){
         this.feeder = robot.getFeeder();
         this.power = power;
+        this.speed = speed;
     }
 
 
