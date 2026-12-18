@@ -7,24 +7,29 @@ public class FlowerWiggler {
     private final Servo bar;
 
 
-    public static final double UP = 0.5;
-    public static final double DOWN = 0.85;
+    public static final double UP = 0.60;
+    public static final double DOWN = 0.90;
+
+    private boolean is_up;
     public FlowerWiggler(HardwareMap hardwareMap){
         this.bar = hardwareMap.servo.get("FlowerWiggler");
         this.bar.setDirection(Servo.Direction.FORWARD);
         this.put_up();
+        this.is_up = true;
     }
 
     public void put_up(){
         this.bar.setPosition(UP);
+        this.is_up = true;
     }
 
     public void put_down(){
         this.bar.setPosition(DOWN);
+        this.is_up = false;
     }
 
     public boolean is_up(){
-        return this.bar.getPosition() == UP;
+        return this.is_up;
     }
 
     public void setPosition(double position) {

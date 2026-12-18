@@ -10,7 +10,7 @@ public class OuttakePower implements Command {
     private Outtake outtake;
     private double rpm;
 
-    private static double EPSILON = 3;
+    private static double EPSILON = 0.5;
 
     private Telemetry telemetry;
     private boolean wait_for_speed;

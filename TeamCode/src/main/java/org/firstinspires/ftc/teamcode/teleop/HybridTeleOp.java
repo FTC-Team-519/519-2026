@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.teleop;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.util.OpModeBase;
+import org.firstinspires.ftc.teamcode.util.commands.Command;
+import org.firstinspires.ftc.teamcode.util.commands.actions.FinishedCommand;
 import org.firstinspires.ftc.teamcode.util.hardware.DriveTrain;
 
 @TeleOp(name = "Hybrid Teleop")
@@ -13,7 +15,7 @@ public class HybridTeleOp extends OpModeBase {
     public static final double FINE_RPM_MOVEMENT = 0.5;
     public static final double NO_POWER = 0.0;
     public static final double LOW_POWER = 20;
-    public static final double MID_POWER = 25.75;
+    public static final double MID_POWER = 25.25;
     public static final double HIGH_POWER = 26;
     private double outtake_rpm = 0;
     private boolean is_reverse_intaking = false;
@@ -26,14 +28,37 @@ public class HybridTeleOp extends OpModeBase {
         return is_field_centric;
     }
 
+    private boolean auto_mode = false;
+    private boolean auto_inited = false;
+    private Command command = new FinishedCommand();
+
+    private void run_command(Command command){
+        this.command = command;
+        auto_mode = true;
+        auto_inited = false;
+    }
+
     @Override
     public void loop() {
-        handle_driving();
-        handle_intake();
-        handle_outtake();
-        handle_feeder();
-        handle_wiggler();
         handle_telemetry();
+        if (!auto_mode) {
+            handle_driving();
+            handle_intake();
+            handle_outtake();
+            handle_feeder();
+            handle_wiggler();
+        } else {
+            if (gamepad1.bWasPressed()){
+                auto_mode = false;
+            }
+            if (command.isDone()){
+                command.run();
+            }else {
+                command.shutdown();
+                auto_mode = false;
+            }
+        }
+        telemetry.update();
     }
 
 
@@ -73,7 +98,9 @@ public class HybridTeleOp extends OpModeBase {
         telemetry.addLine("Right Bumper (Hold): Feed forward");
         telemetry.addLine("Right Trigger (Hold): Feed reverse");
 
-        telemetry.update();
+        telemetry.addLine("");
+        telemetry.addLine("GAMEPAD 1 - COMMAND");
+        telemetry.addData("Running Command", auto_mode);
     }
 
     /*
@@ -161,13 +188,7 @@ public class HybridTeleOp extends OpModeBase {
     }
 
     void handle_wiggler(){
-        if (this.robot.getFlower_wiggler().is_up()){
-            this.robot.getFlower_wiggler().put_up();
-        }else{
-            this.robot.getFlower_wiggler().put_down();
-        }
-
-        if (gamepad1.leftBumperWasPressed()){
+        if (gamepad1.leftBumperWasReleased()){
             if (this.robot.getFlower_wiggler().is_up()){
                 this.robot.getFlower_wiggler().put_down();
             }else{
