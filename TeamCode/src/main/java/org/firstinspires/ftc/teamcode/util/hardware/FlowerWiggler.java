@@ -7,8 +7,8 @@ public class FlowerWiggler {
     private final Servo bar;
 
 
-    public static final double UP = 0.60;
-    public static final double DOWN = 0.90;
+    public static final double UP = 0.50;
+    public static final double DOWN = 0.22;
 
     private boolean is_up;
     public FlowerWiggler(HardwareMap hardwareMap){

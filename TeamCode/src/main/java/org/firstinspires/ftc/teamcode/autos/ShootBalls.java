@@ -27,7 +27,7 @@ public class ShootBalls extends AutoBase {
         return new SequentialCommandGroup(
                 telemetry,
                 new OuttakePower(robot, HybridTeleOp.MID_POWER, telemetry, true),
-                new TimerCommand(4.5, telemetry),
+//                new TimerCommand(4.5, telemetry),
                 FeedForSeconds(3, telemetry, robot),
                 new OuttakePower(robot, HybridTeleOp.NO_POWER, telemetry, false)
         );

@@ -20,7 +20,7 @@ public class Outtake {
         flywheelMotor1.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         flywheelMotor2.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        set_pidf(new PIDFCoefficients(10, 0.5, 0, 0));
+        set_pidf(new PIDFCoefficients(200, 1.0, 0, 0));
     }
 
     public void set_rpm(double rpm){
